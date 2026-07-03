@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>義大利慢旅 × 維也納尾聲</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coral:#D97A5E;
+  --coral-deep:#B75A40;
+  --gold:#F3D27A;
+  --gold-light:#F7DE9C;
+  --parchment:#FFF8F0;
+  --parchment-2:#FBEAD6;
+  --card:#FFFFFF;
+  --ink:#3D2E1E;
+  --ink-soft:#8A7A63;
+  --sage:#8FAF8B;
+  --sage-deep:#5C7D58;
+  --line:#F0DDBB;
+  --radius:14px;
+  --shadow:0 2px 10px rgba(61,46,30,0.08);
+  --font-title:'Huninn','Noto Sans TC',sans-serif;
+  --font-body:'Noto Sans TC',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:#EFE6D6;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:20px;
+  line-height:1.7;
+  display:flex;
+  justify-content:center;
+}
+.app-shell{
+  width:100%;
+  max-width:480px;
+  min-height:100vh;
+  background:var(--parchment);
+  box-shadow:0 0 28px rgba(61,46,30,0.16);
+  position:relative;
+  overflow-x:hidden;
+}
+h1,h2,h3{font-family:var(--font-title);font-weight:700;margin:0 0 .4em;color:var(--coral-deep);}
+h1{font-size:2.3rem;line-height:1.3;}
+h2{font-size:1.4rem;letter-spacing:.02em;}
+h3{font-size:1.15rem;}
+p{margin:0 0 .6em;}
+a{color:var(--coral-deep);}
+.mono{font-family:var(--font-mono);}
+.wrap{padding:0 18px;}
+.icon{margin-right:8px;}
+
+/* ---------- HERO ---------- */
+.hero{
+  background:var(--coral);
+  color:#FFF6EA;
+  padding:32px 0 26px;
+  border-bottom:5px dashed var(--gold-light);
+}
+.hero .eyebrow{
+  font-family:var(--font-mono);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  font-size:.68rem;
+  color:#FFE3C2;
+  margin-bottom:10px;
+}
+.hero h1{color:#FFFAF0;}
+.hero .sub{
+  font-size:1.02rem;
+  color:#FFE9D6;
+  margin-bottom:18px;
+}
+.route-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.route-chips span{
+  font-weight:700;
+  font-size:.78rem;
+  border:1.5px solid #FFE3C2;
+  color:#FFFAF0;
+  padding:4px 11px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.route-chips span.active{background:#FFFAF0;border-color:#FFFAF0;color:var(--coral-deep);}
+
+/* ---------- ORNAMENT STRIP ---------- */
+.deco-strip{
+  height:12px;
+  width:100%;
+  background-image:radial-gradient(circle, var(--gold) 3px, transparent 3px);
+  background-size:16px 16px;
+  background-color:var(--gold-light);
+}
+
+/* ---------- CONTENT ---------- */
+.tabpanel{display:none;padding:22px 0 90px;}
+.tabpanel.active{display:block;}
+.section{margin-bottom:34px;}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;gap:10px;flex-wrap:wrap;}
+.section-head h2{border-bottom:3px dotted var(--gold);padding-bottom:6px;flex:1;}
+.section-head .tag{
+  font-family:var(--font-mono);
+  font-size:.62rem;
+  color:var(--coral-deep);
+  background:var(--parchment-2);
+  border:1px solid var(--line);
+  padding:3px 9px;
+  border-radius:999px;
+}
+
+.ren-card{background:var(--card);border:1.5px solid var(--gold-light);box-shadow:var(--shadow);border-radius:var(--radius);}
+
+/* ---------- NOTICES ---------- */
+.notice-grid{display:grid;grid-template-columns:1fr;gap:10px;}
+.notice{background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--coral);border-radius:12px;padding:12px 14px;font-size:.98rem;}
+.notice b{color:var(--coral-deep);font-weight:700;font-size:.92rem;}
+
+/* ---------- WEATHER ---------- */
+.weather-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.wcard{background:var(--card);border:1.5px solid var(--gold-light);border-radius:var(--radius);padding:10px 6px;text-align:center;box-shadow:var(--shadow);}
+.wcard .city{font-weight:700;font-size:.72rem;color:var(--coral-deep);margin-bottom:4px;}
+.wcard .icon2{font-size:1.5rem;display:block;}
+.wcard .temp{font-family:var(--font-mono);font-size:1rem;}
+.wcard .range{font-size:.68rem;color:var(--ink-soft);}
+.wcard .rain{font-size:.64rem;color:var(--sage-deep);margin-top:2px;}
+
+/* ---------- MAP ---------- */
+.mapbox{padding:14px;}
+.mapbox iframe{width:100%;height:260px;border:1.5px solid var(--line);border-radius:10px;}
+.map-note{font-size:.85rem;color:var(--ink-soft);margin-top:10px;}
+.map-note a{font-family:var(--font-mono);font-size:.75rem;}
+
+/* ---------- ITINERARY ---------- */
+.day-card{margin-bottom:12px;overflow:hidden;}
+.day-head{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none;min-height:52px;}
+.day-date{font-weight:700;font-size:1.15rem;color:var(--coral-deep);min-width:52px;}
+.day-meta{flex:1;}
+.day-meta .city{font-weight:700;font-size:1.02rem;font-family:var(--font-body);}
+.day-meta .tagline{font-size:.8rem;color:var(--ink-soft);font-weight:500;}
+.day-chevron{transition:.2s;color:var(--gold);font-size:1.3rem;}
+.day-card.open .day-chevron{transform:rotate(180deg);}
+.day-body{display:none;padding:0 16px 16px;border-top:2px dotted var(--line);}
+.day-card.open .day-body{display:block;}
+.day-body h4{font-weight:700;font-size:.78rem;color:var(--coral-deep);margin:14px 0 8px;}
+.icon-list{list-style:none;margin:0;padding:0;}
+.icon-list li{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-size:1rem;}
+.icon-list li .em{flex-shrink:0;}
+.day-alert{margin-top:12px;background:var(--parchment-2);border:1.5px solid var(--gold);border-radius:10px;padding:9px 12px;font-size:.92rem;color:var(--coral-deep);}
+.day-adjust{margin-top:14px;padding-top:12px;border-top:2px dotted var(--line);}
+.day-adjust-list{display:flex;flex-direction:column;gap:6px;margin-bottom:8px;}
+.adj-row{display:flex;align-items:center;gap:8px;font-size:.92rem;background:var(--parchment-2);border-radius:10px;padding:8px 10px;}
+.adj-row .txt{flex:1;}
+.adj-row.done .txt{text-decoration:line-through;color:var(--ink-soft);}
+.adj-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.adj-dot.pending{background:var(--gold);}
+.adj-dot.done{background:var(--sage);}
+.adj-btn{border:none;background:none;cursor:pointer;color:var(--coral-deep);font-size:1rem;padding:4px;min-width:32px;min-height:32px;}
+.adj-add{display:flex;flex-direction:column;gap:8px;}
+.adj-add input{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.95rem;font-family:inherit;background:var(--card);}
+.adj-add button{border:none;background:var(--coral-deep);color:#FFF6EA;border-radius:10px;padding:10px 14px;font-size:.95rem;cursor:pointer;font-weight:700;min-height:44px;}
+.adj-add button:hover{background:var(--sage-deep);}
+
+/* ---------- TODO OVERVIEW ---------- */
+.todo-cols{display:grid;grid-template-columns:1fr;gap:14px;}
+.todo-col{padding:14px;}
+.todo-col h3{display:flex;align-items:center;gap:8px;font-size:1rem;}
+.dotbig{width:11px;height:11px;border-radius:50%;display:inline-block;}
+.dotbig.pending{background:var(--gold);}
+.dotbig.done{background:var(--sage);}
+.todo-empty{color:var(--ink-soft);font-size:.92rem;}
+.todo-item{display:flex;align-items:flex-start;gap:8px;padding:9px 0;border-bottom:1.5px dotted var(--line);font-size:.96rem;}
+.todo-item:last-child{border-bottom:none;}
+.todo-item .meta{font-size:.7rem;color:var(--ink-soft);font-family:var(--font-mono);}
+.todo-item .actions{display:flex;gap:2px;margin-left:auto;flex-shrink:0;}
+.todo-item button{border:none;background:none;cursor:pointer;color:var(--coral-deep);font-size:1.05rem;min-width:32px;min-height:32px;}
+
+/* ---------- STAY ---------- */
+.stay-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+.stay-card{padding:16px;position:relative;}
+.stay-card .city-label{font-weight:700;font-size:.75rem;color:var(--coral-deep);margin-bottom:6px;}
+.stay-card h3{margin-bottom:4px;}
+.stay-card .addr{font-size:.88rem;color:var(--ink-soft);margin-bottom:8px;}
+.stay-card .dates{display:inline-block;font-family:var(--font-mono);font-size:.78rem;background:var(--parchment-2);padding:3px 9px;border-radius:8px;margin-bottom:8px;}
+.stay-card .note{font-size:.86rem;color:var(--coral-deep);margin-bottom:8px;}
+.stay-card .maplink{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.85rem;color:#FFF6EA;background:var(--sage-deep);padding:8px 14px;border-radius:10px;text-decoration:none;min-height:40px;}
+.stay-card .maplink:hover{background:var(--sage);}
+.badge-tbd{position:absolute;top:14px;right:14px;font-size:.68rem;background:var(--coral-deep);color:#FFF6EA;padding:3px 10px;border-radius:999px;font-weight:700;}
+
+/* ---------- LIST BLOCKS ---------- */
+.list-block{padding:14px 16px;margin-bottom:12px;}
+.list-block h3{margin-bottom:8px;}
+.tline{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1.5px dotted var(--line);font-size:.96rem;flex-wrap:wrap;}
+.tline:last-child{border-bottom:none;}
+.tline .when{font-family:var(--font-mono);font-size:.78rem;color:var(--coral-deep);min-width:100%;}
+.tline .what{flex:1;color:var(--ink);}
+.tag-pill{display:inline-block;font-size:.68rem;background:var(--parchment-2);color:var(--coral-deep);padding:2px 8px;border-radius:999px;margin-right:6px;font-family:var(--font-mono);}
+
+.food-cats{display:grid;grid-template-columns:1fr;gap:14px;}
+.food-cat h3{font-size:1.05rem;}
+.food-item{padding:7px 0;border-bottom:1.5px dotted var(--line);font-size:.96rem;display:flex;gap:8px;}
+.food-item:last-child{border-bottom:none;}
+
+/* ---------- LANGUAGE ---------- */
+.lang-tabs{display:flex;gap:8px;margin-bottom:16px;}
+.langbtn{flex:1;border:2px solid var(--gold);background:var(--card);padding:12px;border-radius:12px;cursor:pointer;font-weight:700;font-size:1rem;color:var(--ink-soft);text-align:center;min-height:44px;}
+.langbtn:hover{background:var(--sage);color:#FFF6EA;border-color:var(--sage);}
+.langbtn.active{background:var(--coral);color:#FFF6EA;border-color:var(--coral);}
+.langbtn.active:hover{background:var(--sage-deep);border-color:var(--sage-deep);}
+.phrase-group{display:none;}
+.phrase-group.active{display:block;}
+.phrase-cat-label{font-weight:700;font-size:.88rem;color:var(--coral-deep);margin:16px 0 8px;}
+.phrase-cat-label:first-child{margin-top:0;}
+.phrase-card{display:flex;gap:10px;align-items:flex-start;background:var(--parchment-2);border-radius:12px;padding:12px 14px;margin-bottom:8px;}
+.phrase-card .emo{font-size:1.3rem;flex-shrink:0;}
+.phrase-card .cn{font-size:.82rem;color:var(--ink-soft);margin-bottom:2px;}
+.phrase-card .native{font-weight:700;color:var(--coral-deep);font-size:1.08rem;margin-bottom:2px;}
+.phrase-card .pron{font-family:var(--font-mono);font-size:.82rem;color:var(--ink-soft);}
+.lang-tip{margin-top:14px;background:var(--parchment-2);border:1.5px solid var(--sage);border-radius:10px;padding:12px 14px;font-size:.92rem;color:var(--sage-deep);}
+
+footer{text-align:center;padding:20px 0 100px;font-size:.8rem;color:var(--ink-soft);font-weight:700;}
+
+/* ---------- BOTTOM NAV ---------- */
+.bottomnav{
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:480px;
+  background:var(--card);
+  border-top:2px solid var(--gold);
+  display:flex;
+  justify-content:space-around;
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+  z-index:60;
+}
+.navbtn{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  background:none;
+  border:none;
+  cursor:pointer;
+  color:var(--ink-soft);
+  font-weight:700;
+  font-size:.68rem;
+  padding:4px 6px;
+  min-width:60px;
+  border-radius:10px;
+}
+.navbtn:hover{color:var(--sage-deep);background:var(--parchment-2);}
+.navbtn .navicon{font-size:1.35rem;}
+.navbtn.active{color:var(--coral-deep);}
+.navbtn.active:hover{color:var(--sage-deep);}
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">2026 · 07.11 — 07.28</div>
+      <h1>義大利慢旅<br>維也納尾聲</h1>
+      <p class="sub">從羅馬的噴泉許願,一路吃到威尼斯的墨魚麵,最後在維也納的金色大廳收尾。</p>
+      <div class="route-chips" id="routeChips"></div>
+    </div>
+  </div>
+  <div class="deco-strip"></div>
+
+  <div class="wrap">
+
+    <!-- ============ HOME ============ -->
+    <div class="tabpanel active" id="tab-home">
+
+      <div class="section">
+        <div class="section-head"><h2>今日天氣</h2><span class="tag">即時</span></div>
+        <div class="weather-grid" id="weatherGrid"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h2>路線地圖</h2></div>
+        <div class="ren-card mapbox">
+          <iframe loading="lazy" src="https://maps.google.com/maps?saddr=Rome,+Italy&daddr=Florence,+Italy+to:Milan,+Italy+to:Venice,+Italy+to:Bologna,+Italy+to:Vienna,+Austria&output=embed"></iframe>
+          <p class="map-note">羅馬→佛羅倫斯→米蘭→威尼斯→波隆那→維也納。<a href="https://maps.google.com/maps?saddr=Rome,+Italy&daddr=Florence,+Italy+to:Milan,+Italy+to:Venice,+Italy+to:Bologna,+Italy+to:Vienna,+Austria" target="_blank" rel="noopener">開啟完整路線 ↗</a></p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h2>注意事項</h2></div>
+        <div class="notice-grid">
+          <div class="notice"><b>🍦 冰淇淋</b><br>買之前先確認價格,部分店家秤重或依配料計價。</div>
+          <div class="notice"><b>🚋 大眾運輸</b><br>上下公車 / 電車前先確認是否需要刷票。</div>
+          <div class="notice"><b>👗 服裝限制</b><br>教堂需避免無袖、短褲、露肩露膝,建議帶薄外套。</div>
+          <div class="notice"><b>💶 退稅</b><br>單筆消費(含稅)滿 €70 即可退稅,結帳時記得索取退稅單。</div>
+          <div class="notice"><b>⏰ 預約報到</b><br>多數導覽需提前 15-30 分鐘報到。</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h2>行程調整清單</h2><span class="tag">自動儲存</span></div>
+        <div class="adj-add" style="margin-bottom:14px;">
+          <input type="text" id="newAdjText" placeholder="輸入要調整的事項">
+          <input type="text" id="newAdjDate" placeholder="日期(選填,如 7/21)">
+          <button id="addAdjBtn">加入</button>
+        </div>
+        <div class="todo-cols">
+          <div class="ren-card todo-col">
+            <h3><span class="dotbig pending"></span>待確認</h3>
+            <div id="pendingList"></div>
+          </div>
+          <div class="ren-card todo-col">
+            <h3><span class="dotbig done"></span>已確認</h3>
+            <div id="doneList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h2>每日行程</h2></div>
+        <div id="itineraryList"></div>
+      </div>
+
+    </div>
+
+    <!-- ============ STAY ============ -->
+    <div class="tabpanel" id="tab-stay">
+      <div class="section">
+        <div class="section-head"><h2>住宿一覽</h2></div>
+        <div class="stay-grid" id="stayGrid"></div>
+      </div>
+    </div>
+
+    <!-- ============ TRANSPORT / SHOPPING / FOOD ============ -->
+    <div class="tabpanel" id="tab-transport">
+      <div class="section">
+        <div class="section-head"><h2>飛機</h2></div>
+        <div class="ren-card list-block" id="flightList"></div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h2>城市間火車</h2></div>
+        <div class="ren-card list-block" id="trainList"></div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h2>市內交通</h2></div>
+        <div class="ren-card list-block" id="localList"></div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h2>購物與退稅</h2></div>
+        <div class="ren-card list-block" id="shopList"></div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h2>美食地圖</h2></div>
+        <div class="food-cats" id="foodGrid"></div>
+      </div>
+    </div>
+
+    <!-- ============ LANGUAGE ============ -->
+    <div class="tabpanel" id="tab-lang">
+      <div class="section">
+        <div class="section-head"><h2>實用語言小教室</h2></div>
+        <p style="color:var(--ink-soft);font-size:.95rem;margin-bottom:14px;">聚焦打招呼與點餐。義大利文用於羅馬、佛羅倫斯、米蘭、威尼斯、波隆那;維也納為奧地利德語。發音以英文拼讀標示。</p>
+        <div class="lang-tabs">
+          <div class="langbtn active" data-lang="it">🇮🇹 義大利文</div>
+          <div class="langbtn" data-lang="de">🇦🇹 維也納德語</div>
+        </div>
+        <div class="phrase-group active" id="phrase-it"></div>
+        <div class="phrase-group" id="phrase-de"></div>
+        <div class="lang-tip" id="langTip"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>義大利慢旅 × 維也納尾聲 · 2026.07 行前手冊</footer>
+
+  <div class="bottomnav">
+    <button class="navbtn active" data-tab="home"><span class="navicon">🏠</span>首頁</button>
+    <button class="navbtn" data-tab="stay"><span class="navicon">🛏️</span>住宿</button>
+    <button class="navbtn" data-tab="transport"><span class="navicon">🚆</span>交通美食</button>
+    <button class="navbtn" data-tab="lang"><span class="navicon">🗣️</span>語言</button>
+  </div>
+
+</div>
+
+<script>
+function gmapLink(query){
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+}
+
+function pickIcon(text){
+  const rules = [
+    [/CI\d|機場|航廈|飛機/, '✈️'],
+    [/Nightjet|火車|月台|車站/, '🚆'],
+    [/放行李|寄放|入住|辦理|飯店/, '🏨'],
+    [/教堂|聖殿|洗禮堂|鐘樓|主教座堂|聖母/, '⛪'],
+    [/博物館|美術館|烏菲茲|梵蒂岡|烏茲/, '🖼️'],
+    [/廣場|噴泉|迴廊|宮殿|總督宮|霍夫堡|嘆息橋/, '⛲'],
+    [/冰淇淋|affogato|提拉米蘇|生乳包|甜點|咖啡|Ciacco|Giolitti|Limon/, '🍨'],
+    [/午餐|晚餐|早餐|早午餐|餐廳|牛排|義大利麵|燉飯|肋排|麵|Trattoria|Osteria|美食/, '🍽️'],
+    [/市場/, '🥬'],
+    [/貢多拉/, '🛶'],
+    [/電車|地鐵|公車|水上巴士|刷票/, '🚋'],
+    [/購物|雜貨店|精品|百貨|逛|Oysho|時尚/, '🛍️'],
+    [/退稅/, '💶'],
+    [/服裝|長褲/, '👗'],
+    [/音樂會|歌劇|金色大廳|Musikverein/, '🎻'],
+    [/穿長褲|注意/, '📌']
+  ];
+  for(const [re, icon] of rules){ if(re.test(text)) return icon; }
+  return '📍';
+}
+
+function renderIconList(items){
+  return `<ul class="icon-list">${items.map(i=>`<li><span class="em">${pickIcon(i)}</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+const cities = [
+  {key:'roma', cn:'羅馬', lat:41.9028, lon:12.4964},
+  {key:'firenze', cn:'佛羅倫斯', lat:43.7696, lon:11.2558},
+  {key:'milano', cn:'米蘭', lat:45.4642, lon:9.1900},
+  {key:'venezia', cn:'威尼斯', lat:45.4408, lon:12.3155},
+  {key:'bologna', cn:'波隆那', lat:44.4949, lon:11.3426},
+  {key:'wien', cn:'維也納', lat:48.2082, lon:16.3738}
+];
+
+const routeChipsEl = document.getElementById('routeChips');
+cities.forEach((c,i)=>{
+  const span = document.createElement('span');
+  span.textContent = c.cn;
+  if(i===0) span.classList.add('active');
+  routeChipsEl.appendChild(span);
+  if(i < cities.length-1){
+    const arrow = document.createElement('span');
+    arrow.textContent = '→';
+    arrow.style.border='none';
+    arrow.style.color='#FFE3C2';
+    routeChipsEl.appendChild(arrow);
+  }
+});
+
+const itinerary = [
+{date:'7/11', city:'桃園 → 羅馬', tag:'移動日', items:['CI75 桃園機場第一航廈 23:55 起飛'], meals:[], alert:'隔日 7/12 07:35 抵達羅馬 FCO 第三航廈'},
+{date:'7/12', city:'羅馬 Roma', tag:'市區漫遊', items:['先到飯店 Numa Rome Condotti 放行李','特雷維噴泉許願池','聖依納爵堂(鏡子教堂 9:00 開)','萬神殿(正門左手邊現金直進)','神廟遺址聖母堂','納沃納廣場(四合噴泉 / 方尖碑)','聖王路易堂(卡拉瓦喬作品)','超市 Carrefour Express 買早餐(07-23營業)'], meals:['早午餐:La Vita è Un Mozzico 三明治 9:00-15:00 / All\u2019Antico Vinaio / 金杯咖啡生乳包','甜點:Giolitti、Two Sizes 提拉米蘇、Limon\u2019è 檸檬冰','晚餐 18:00(已訂位)Tartufi&Friends 松露餐廳'], alert:'⭐ 退稅門檻:單筆消費(含稅)滿 €70 即可辦理,結帳時主動索取退稅單'},
+{date:'7/13', city:'羅馬 Roma', tag:'梵蒂岡', items:['注意服裝:避開無袖、短褲、露肩露膝','7:30 出發聖彼得大教堂導覽 + 圓頂入場','老橋冰淇淋店','13:00 報到 → 13:30 梵蒂岡博物館 + 西斯汀教堂免排隊導覽','Castroni 雜貨店採購伴手禮'], meals:['午餐:Creperia Michelangelo 法式薄餅','晚餐:LUCIANO Cucina Italiana(培根蛋黃義大利麵)'], alert:''},
+{date:'7/14', city:'羅馬 Roma', tag:'古羅馬', items:['Regoli Pasticceria 生乳包(人氣名店,可當早餐)','10:00 報到 → 10:15 羅馬競技場義語導覽','帕拉丁山 → 古羅馬廣場 → 真理之口'], meals:['晚餐參考:La Tavernetta 29 da Tony e Andrea / La Nuova Piazzetta / Saltimbocca(海鮮鍋、燉牛頰)'], alert:''},
+{date:'7/15', city:'羅馬 → 佛羅倫斯', tag:'移動日', items:['穿長褲','火車 11:40 羅馬 → 13:17 佛羅倫斯','先到 Arts&Crafts Apartments and Suites by Amalia 放行李','15:45-16:30 百花大教堂登頂'], meals:['晚餐:中央市場 Mercato Centrale Firenze(9:00-23:00,推薦 Da Nerbone 牛肚包)/ Mister Pizza Florence(11:30-04:00)'], alert:''},
+{date:'7/16', city:'佛羅倫斯 Firenze', tag:'大教堂群', items:['穿長褲','洗禮堂 + 聖母百花大教堂博物館 + 喬托鐘樓(套票)','必喝 Vivoli affogato 冰淇淋咖啡','Pegna dal 1860 老雜貨店'], meals:['晚餐 18:30(已訂位)Trattoria Zà Zà:丁骨牛排、哈密瓜生火腿、松露義大利麵、乳酪餃、提拉米蘇、布丁'], alert:''},
+{date:'7/17', city:'佛羅倫斯近郊', tag:'一日遊', items:['穿長褲,6:30 出門順便買早餐','7:30 佛羅倫斯一日遊:比薩、聖吉米尼亞諾、錫耶納(含午餐,GetYourGuide 預訂,票券在 app)','集合地點:新聖母瑪利亞火車站售票大廳「觀光體驗遊客中心」櫃檯'], meals:[], alert:''},
+{date:'7/18', city:'佛羅倫斯 Firenze', tag:'烏菲茲', items:['7:30 出發 → 8:00 預約烏菲茲美術館','老橋、野豬噴泉、領主廣場'], meals:['11:30(已訂位)Trattoria Dalloste SMN'], alert:''},
+{date:'7/19', city:'佛羅倫斯 → 米蘭', tag:'移動日', items:['穿長褲','火車 09:25 佛羅倫斯 → 11:20 米蘭','飯店放行李','17:00 米蘭大教堂英語導覽「漫步尖塔之間」,集合點在大教堂廣場面向正面右側,導覽前 15 分鐘等候'], meals:['午餐:Mercato Centrale Milano(米蘭中央市場,在車站裡)','甜點:Ciacco','晚餐(已訂位 19:30)Obicà Mozzarella Bar - Duomo,位於米蘭文藝復興百貨 7 樓'], alert:''},
+{date:'7/20', city:'米蘭 Milano', tag:'時尚採買', items:['早餐:星巴克臻選烘焙工坊','布蕾拉畫廊','艾曼紐二世迴廊','時尚四邊形(從艾曼紐二世迴廊走約10分鐘)','逛 Oysho','米蘭運河區(Naviglio):搭 10 或 12 號電車到 Naviglio Grande,或地鐵 2 號線至 P.TA Genova FS 站'], meals:['晚餐:Osteria milanese OSS BUS(燉飯、炸牛排)'], alert:''},
+{date:'7/21', city:'米蘭 → 威尼斯', tag:'移動日', items:['火車 11:35 米蘭 → 14:03 威尼斯','Avani Rio Novo Venice Hotel 辦理入住','貢多拉:官方公定價,白天每艘 €90(約30分鐘,最多5人),夜間19:00後每艘 €110(約35分鐘),現場於聖馬可廣場 / 里阿爾托橋 / 嘆息橋旁船伕站點洽詢,現金支付'], meals:['晚餐:Antico Calice VE(墨魚麵)'], alert:''},
+{date:'7/22', city:'威尼斯 → 波隆那', tag:'水都巡禮', items:['飯店早餐後 9:00 出發','建議搭 1 號水上巴士前往聖馬可廣場','09:30-11:30 聖馬可廣場、聖馬可大教堂(視排隊決定是否入內)、總督宮外觀、嘆息橋拍照','11:30-12:00 散步至里亞托橋','火車 17:05 威尼斯 → 18:39 波隆那','抵達波隆那先去 Osteria dell\u2019Orsa 登記候位','入住 Starhotels Excelsior'], meals:['午餐 12:00 Ostaria dai Zemei(San Polo 區,以 Cicchetti 威尼斯小點聞名,距里亞托橋步行約2分鐘)','晚餐:Osteria dell\u2019Orsa(肉醬麵)'], alert:''},
+{date:'7/23', city:'波隆那 Bologna', tag:'自由 / 夜臥鋪', items:['選項:法拉利博物館位於鄰近的摩德納與馬拉內羅,搭火車約20-30分鐘到摩德納再轉公車或接駁車','先在飯店寄放行李','22:54 搭乘 ÖBB Nightjet 夜臥鋪火車前往維也納'], meals:[], alert:'夜臥鋪隔日(7/24)09:06 抵達維也納'},
+{date:'7/24', city:'維也納 Wien', tag:'抵達', items:['先到飯店寄放行李','10:00 百水公寓','聖斯德望主教座堂','霍夫堡','維也納國立歌劇院'], meals:['12:00(已訂位)Ribs of Vienna 肋排','薩赫咖啡館 Café Sacher Wien(薩赫蛋糕)'], alert:''},
+{date:'7/25', city:'維也納 Wien', tag:'美泉宮 · 音樂會', items:['8:30 納許市場早餐','11:00 美泉宮(需前一天訂票)'], meals:[], alert:'20:15 金色大廳音樂會:維也納音樂協會大樓 Musikverein Wien'},
+{date:'7/26', city:'維也納 Wien', tag:'自由活動', items:['彈性運用的一天,可補買伴手禮或重訪喜歡的景點'], meals:[], alert:''},
+{date:'7/27', city:'維也納 → 桃園', tag:'返程', items:['7:30 出發到機場','CI0064 維也納 11:15 起飛,第1A航廈'], meals:[], alert:'7/28 05:30 抵達桃園機場第一航廈'}
+];
+
+const itineraryListEl = document.getElementById('itineraryList');
+itinerary.forEach((d, idx)=>{
+  const card = document.createElement('div');
+  card.className = 'day-card ren-card';
+  card.dataset.date = d.date;
+  let mealsHtml = d.meals.length ? `<h4>飲食</h4>${renderIconList(d.meals)}` : '';
+  let alertHtml = d.alert ? `<div class="day-alert">${d.alert}</div>` : '';
+  card.innerHTML = `
+    <div class="day-head" data-idx="${idx}">
+      <div class="day-date">${d.date}</div>
+      <div class="day-meta">
+        <div class="city">${d.city}</div>
+        <div class="tagline">${d.tag}</div>
+      </div>
+      <div class="day-chevron">⌄</div>
+    </div>
+    <div class="day-body">
+      <h4>行程</h4>
+      ${renderIconList(d.items)}
+      ${mealsHtml}
+      ${alertHtml}
+      <div class="day-adjust">
+        <h4>當日調整</h4>
+        <div class="day-adjust-list" data-daylist="${d.date}"></div>
+        <div class="adj-add">
+          <input type="text" class="day-adj-input" placeholder="這天有什麼要調整的嗎?">
+          <button class="day-adj-add" data-date="${d.date}">加入</button>
+        </div>
+      </div>
+    </div>
+  `;
+  itineraryListEl.appendChild(card);
+});
+
+itineraryListEl.addEventListener('click', (e)=>{
+  const head = e.target.closest('.day-head');
+  if(head){ head.closest('.day-card').classList.toggle('open'); }
+});
+
+// ---------- weather ----------
+const weatherCodeMap = {
+  0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',
+  51:'🌦️',53:'🌦️',55:'🌦️',61:'🌧️',63:'🌧️',65:'🌧️',
+  71:'🌨️',73:'🌨️',75:'🌨️',80:'🌦️',81:'🌧️',82:'⛈️',
+  95:'⛈️',96:'⛈️',99:'⛈️'
+};
+const weatherGrid = document.getElementById('weatherGrid');
+cities.forEach(c=>{
+  const card = document.createElement('div');
+  card.className = 'wcard';
+  card.innerHTML = `<div class="city">${c.cn}</div><div class="icon2">…</div><div class="temp">--°</div><div class="range">載入中</div>`;
+  card.id = 'w-' + c.key;
+  weatherGrid.appendChild(card);
+});
+cities.forEach(c=>{
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1`)
+    .then(r=>r.json())
+    .then(data=>{
+      const el = document.getElementById('w-' + c.key);
+      if(!el || !data.current) return;
+      const code = data.current.weather_code;
+      const icon = weatherCodeMap[code] || '🌡️';
+      const t = Math.round(data.current.temperature_2m);
+      const tmax = Math.round(data.daily.temperature_2m_max[0]);
+      const tmin = Math.round(data.daily.temperature_2m_min[0]);
+      const rain = data.daily.precipitation_probability_max[0];
+      el.innerHTML = `<div class="city">${c.cn}</div><div class="icon2">${icon}</div><div class="temp">${t}°</div><div class="range">${tmin}/${tmax}°</div><div class="rain">${rain}% 🌧️</div>`;
+    })
+    .catch(()=>{
+      const el = document.getElementById('w-' + c.key);
+      if(el) el.innerHTML = `<div class="city">${c.cn}</div><div class="icon2">--</div><div class="range">暫無資料</div>`;
+    });
+});
+
+// ---------- stay ----------
+const stays = [
+  {city:'羅馬 Roma', name:'Numa Rome Condotti', addr:'Via del Leone, 22, 00186 Rome', dates:'7/12 – 7/15', note:''},
+  {city:'佛羅倫斯 Firenze', name:'Arts & Crafts Apartments and Suites by Amalia', addr:'Firenze, Italy', dates:'7/15 – 7/19', note:''},
+  {city:'米蘭 Milano', name:'尚未訂房', addr:'Milano, Italy', dates:'7/19 – 7/21', note:'待確認', tbd:true},
+  {city:'威尼斯 Venezia', name:'Avani Rio Novo Venice Hotel', addr:'Venezia, Italy', dates:'7/21 – 7/22', note:'含早餐'},
+  {city:'波隆那 Bologna', name:'Starhotels Excelsior', addr:'Bologna, Italy', dates:'7/22 – 7/23', note:''},
+  {city:'維也納 Wien', name:'尚未訂房', addr:'Wien, Austria', dates:'7/24 – 7/27', note:'夜臥鋪抵達後先在飯店寄放行李', tbd:true}
+];
+const stayGrid = document.getElementById('stayGrid');
+stays.forEach(s=>{
+  const card = document.createElement('div');
+  card.className = 'stay-card ren-card';
+  const query = s.tbd ? s.addr : (s.name + ', ' + s.addr);
+  card.innerHTML = `
+    ${s.tbd ? '<span class="badge-tbd">待訂</span>' : ''}
+    <div class="city-label">${s.city}</div>
+    <h3>${s.name}</h3>
+    ${(!s.tbd && s.addr) ? `<div class="addr">${s.addr}</div>` : ''}
+    <div class="dates mono">${s.dates}</div>
+    ${s.note ? `<div class="note">${s.note}</div>` : ''}
+    <a class="maplink" href="${gmapLink(query)}" target="_blank" rel="noopener">📍 開啟地圖</a>
+  `;
+  stayGrid.appendChild(card);
+});
+
+// ---------- transport ----------
+document.getElementById('flightList').innerHTML = `
+  <div class="tline"><span class="when">✈️ 7/11 23:55 → 7/12 07:35</span><span class="what"><span class="tag-pill">CI75</span>桃園第一航廈 → 羅馬 FCO 第三航廈</span></div>
+  <div class="tline"><span class="when">✈️ 7/27 11:15 → 7/28 05:30</span><span class="what"><span class="tag-pill">CI0064</span>維也納第1A航廈 → 桃園第一航廈</span></div>
+`;
+document.getElementById('trainList').innerHTML = `
+  <div class="tline"><span class="when">🚆 7/15 11:40–13:17</span><span class="what">羅馬 → 佛羅倫斯</span></div>
+  <div class="tline"><span class="when">🚆 7/19 09:25–11:20</span><span class="what">佛羅倫斯 → 米蘭</span></div>
+  <div class="tline"><span class="when">🚆 7/21 11:35–14:03</span><span class="what">米蘭 → 威尼斯</span></div>
+  <div class="tline"><span class="when">🚆 7/22 17:05–18:39</span><span class="what">威尼斯 → 波隆那</span></div>
+  <div class="tline"><span class="when">🚆 7/23 22:54 → 7/24 09:06</span><span class="what"><span class="tag-pill">ÖBB Nightjet</span>波隆那 → 維也納(夜臥鋪)</span></div>
+`;
+document.getElementById('localList').innerHTML = `
+  <div class="tline"><span class="what">🛶 威尼斯貢多拉:白天每艘 €90(約30分鐘,最多5人);夜間19:00後每艘 €110(約35分鐘)。於聖馬可廣場 / 里阿爾托橋 / 嘆息橋旁船伕站點洽詢,現金支付。</span></div>
+  <div class="tline"><span class="what">🚋 米蘭運河區:搭 10 或 12 號電車到 Naviglio Grande 站,或地鐵 2 號線至 P.TA Genova FS 站。</span></div>
+  <div class="tline"><span class="what">📌 上下公車 / 電車前務必確認是否需要刷票。</span></div>
+`;
+document.getElementById('shopList').innerHTML = `
+  <div class="tline"><span class="what">💶 退稅:單筆消費(含稅)滿 €70 即可辦理,結帳時主動索取退稅單。</span></div>
+  <div class="tline"><span class="what">🛍️ 羅馬:Castroni 雜貨店(伴手禮大採購)</span></div>
+  <div class="tline"><span class="what">🛍️ 佛羅倫斯:Pegna dal 1860 老雜貨店</span></div>
+  <div class="tline"><span class="what">🛍️ 米蘭:時尚四邊形、艾曼紐二世迴廊、Oysho</span></div>
+`;
+
+const foodCats = [
+  {title:'甜點 / 冰淇淋', icon:'🍨', items:[
+    'Giolitti(羅馬)','Two Sizes 提拉米蘇(羅馬)','Limon\u2019è 檸檬冰(羅馬)','老橋冰淇淋店(羅馬)',
+    '金杯咖啡 生乳包(羅馬)','Regoli Pasticceria 生乳包(羅馬)','Vivoli affogato(佛羅倫斯)',
+    'Ciacco(米蘭)','薩赫咖啡館 薩赫蛋糕(維也納)'
+  ]},
+  {title:'正餐推薦', icon:'🍽️', items:[
+    'Tartufi&Friends 松露餐廳(羅馬,已訂位)','LUCIANO Cucina Italiana 培根蛋黃義大利麵(羅馬)',
+    'Trattoria Zà Zà(佛羅倫斯,已訂位)','Trattoria Dalloste SMN(佛羅倫斯,已訂位)',
+    'Obicà Mozzarella Bar(米蘭,已訂位)','Osteria milanese OSS BUS 燉飯炸牛排(米蘭)',
+    'Antico Calice VE 墨魚麵(威尼斯)','Ostaria dai Zemei Cicchetti 小點(威尼斯)',
+    'Osteria dell\u2019Orsa 肉醬麵(波隆那)','Ribs of Vienna 肋排(維也納,已訂位)'
+  ]},
+  {title:'市場', icon:'🥬', items:[
+    'Mercato Centrale Firenze 中央市場(佛羅倫斯,Da Nerbone 牛肚包)',
+    'Mercato Centrale Milano 中央市場(米蘭中央車站內)',
+    '納許市場(維也納)'
+  ]}
+];
+const foodGrid = document.getElementById('foodGrid');
+foodCats.forEach(cat=>{
+  const block = document.createElement('div');
+  block.className = 'ren-card list-block food-cat';
+  block.innerHTML = `<h3>${cat.icon} ${cat.title}</h3>` + cat.items.map(i=>`<div class="food-item"><span>${cat.icon}</span><span>${i}</span></div>`).join('');
+  foodGrid.appendChild(block);
+});
+
+// ---------- language ----------
+const phrasesIt = {
+  greet:[
+    {icon:'👋', cn:'哈囉 / 早安', native:'Ciao / Buongiorno', pron:'chow / bwohn-JOR-noh'},
+    {icon:'🌙', cn:'晚安(見面時)', native:'Buonasera', pron:'bwoh-nah-SEH-rah'},
+    {icon:'🙏', cn:'謝謝', native:'Grazie', pron:'GRAHT-tsyeh'},
+    {icon:'👋', cn:'再見', native:'Arrivederci', pron:'ah-ree-veh-DEHR-chee'}
+  ],
+  order:[
+    {icon:'🍝', cn:'我想要…', native:'Vorrei…', pron:'vor-REY'},
+    {icon:'🪑', cn:'兩位,謝謝', native:'Un tavolo per due', pron:'oon TAH-voh-loh pehr DOO-eh'},
+    {icon:'💶', cn:'多少錢?', native:'Quanto costa?', pron:'KWAHN-toh KOHS-tah'},
+    {icon:'🧾', cn:'買單', native:'Il conto, per favore', pron:'eel KOHN-toh pehr fah-VOH-reh'},
+    {icon:'💧', cn:'無氣 / 氣泡水', native:'Acqua naturale / frizzante', pron:'AH-kwah nah-too-RAH-leh / freed-DZAHN-teh'},
+    {icon:'😋', cn:'好吃', native:'Buonissimo', pron:'bwoh-NEE-see-moh'},
+    {icon:'🥂', cn:'乾杯', native:'Salute / Cin cin', pron:'sah-LOO-teh / cheen cheen'}
+  ]
+};
+const phrasesDe = {
+  greet:[
+    {icon:'👋', cn:'哈囉(奧地利式)', native:'Grüß Gott', pron:'grewss got'},
+    {icon:'🌙', cn:'晚安(見面時)', native:'Guten Abend', pron:'GOO-ten AH-bent'},
+    {icon:'🙏', cn:'謝謝', native:'Danke', pron:'DAHN-kuh'},
+    {icon:'👋', cn:'再見', native:'Auf Wiedersehen', pron:'owf VEE-der-zayn'}
+  ],
+  order:[
+    {icon:'🍝', cn:'我想要…', native:'Ich hätte gern…', pron:'ikh HET-tuh gairn'},
+    {icon:'🪑', cn:'兩位,謝謝', native:'Ein Tisch für zwei', pron:'eyen tish fewr tsvy'},
+    {icon:'💶', cn:'多少錢?', native:'Wie viel kostet das?', pron:'vee feel KOS-tet dahs'},
+    {icon:'🧾', cn:'買單', native:'Die Rechnung, bitte', pron:'dee REKH-noong BIT-tuh'},
+    {icon:'💧', cn:'無氣 / 氣泡水', native:'Wasser ohne / mit Kohlensäure', pron:'VAH-ser OH-nuh / mit KOH-len-zoy-ruh'},
+    {icon:'😋', cn:'好吃', native:'Lecker', pron:'LEK-er'},
+    {icon:'🥂', cn:'乾杯', native:'Prost', pron:'prohst'}
+  ]
+};
+function renderPhraseGroup(id, data){
+  const el = document.getElementById(id);
+  el.innerHTML =
+    `<div class="phrase-cat-label">👋 打招呼</div>` +
+    data.greet.map(p=>`<div class="phrase-card"><span class="emo">${p.icon}</span><div><div class="cn">${p.cn}</div><div class="native">${p.native}</div><div class="pron">${p.pron}</div></div></div>`).join('') +
+    `<div class="phrase-cat-label">🍽️ 點餐</div>` +
+    data.order.map(p=>`<div class="phrase-card"><span class="emo">${p.icon}</span><div><div class="cn">${p.cn}</div><div class="native">${p.native}</div><div class="pron">${p.pron}</div></div></div>`).join('');
+}
+renderPhraseGroup('phrase-it', phrasesIt);
+renderPhraseGroup('phrase-de', phrasesDe);
+
+const langTips = {
+  it:'小提示:義大利文的 c 在 e / i 前發「chi」音(如 Ciao 念 "chow"),重音通常落在倒數第二個音節。',
+  de:'小提示:維也納人習慣用 "Grüß Gott" 取代標準德語的 "Hallo",結帳時說聲 "Danke" 加上微笑就很到位。'
+};
+document.getElementById('langTip').textContent = langTips.it;
+document.querySelectorAll('.langbtn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.langbtn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.phrase-group').forEach(t=>t.classList.remove('active'));
+    btn.classList.add('active');
+    const lang = btn.dataset.lang;
+    document.getElementById('phrase-' + lang).classList.add('active');
+    document.getElementById('langTip').textContent = langTips[lang];
+  });
+});
+
+// ---------- bottom nav / tabs ----------
+document.querySelectorAll('.navbtn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tabpanel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    document.querySelector('.app-shell').scrollIntoView({behavior:'instant', block:'start'});
+    window.scrollTo(0,0);
+  });
+});
+
+// ---------- adjustments (window.storage) ----------
+const STORAGE_KEY = 'adjustments-v1';
+let adjustments = [];
+
+async function loadAdjustments(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY, false);
+    if(res && res.value){
+      adjustments = JSON.parse(res.value);
+    }
+  }catch(e){
+    adjustments = [];
+  }
+  renderAdjustments();
+}
+
+async function saveAdjustments(){
+  try{
+    await window.storage.set(STORAGE_KEY, JSON.stringify(adjustments), false);
+  }catch(e){
+    console.error('儲存失敗', e);
+  }
+}
+
+function renderAdjustments(){
+  const pendingEl = document.getElementById('pendingList');
+  const doneEl = document.getElementById('doneList');
+  const pending = adjustments.filter(a=>!a.done);
+  const done = adjustments.filter(a=>a.done);
+
+  pendingEl.innerHTML = pending.length ? pending.map(a=>`
+    <div class="todo-item">
+      <span>${a.text}</span>
+      ${a.date ? `<span class="meta">${a.date}</span>` : ''}
+      <span class="actions">
+        <button data-act="confirm" data-id="${a.id}" title="標記為已確認">✓</button>
+        <button data-act="del" data-id="${a.id}" title="刪除">✕</button>
+      </span>
+    </div>
+  `).join('') : '<div class="todo-empty">目前沒有待確認的調整</div>';
+
+  doneEl.innerHTML = done.length ? done.map(a=>`
+    <div class="todo-item">
+      <span>${a.text}</span>
+      ${a.date ? `<span class="meta">${a.date}</span>` : ''}
+      <span class="actions">
+        <button data-act="reopen" data-id="${a.id}" title="改回待確認">↺</button>
+        <button data-act="del" data-id="${a.id}" title="刪除">✕</button>
+      </span>
+    </div>
+  `).join('') : '<div class="todo-empty">還沒有已確認的調整</div>';
+
+  document.querySelectorAll('[data-daylist]').forEach(container=>{
+    const date = container.dataset.daylist;
+    const items = adjustments.filter(a=>a.date === date);
+    container.innerHTML = items.map(a=>`
+      <div class="adj-row ${a.done?'done':''}">
+        <span class="adj-dot ${a.done?'done':'pending'}"></span>
+        <span class="txt">${a.text}</span>
+        <button class="adj-btn" data-act="${a.done?'reopen':'confirm'}" data-id="${a.id}">${a.done?'↺':'✓'}</button>
+        <button class="adj-btn" data-act="del" data-id="${a.id}">✕</button>
+      </div>
+    `).join('');
+  });
+}
+
+document.addEventListener('click', (e)=>{
+  const btn = e.target.closest('button[data-act]');
+  if(!btn) return;
+  const id = btn.dataset.id;
+  const act = btn.dataset.act;
+  const item = adjustments.find(a=>String(a.id) === String(id));
+  if(!item) return;
+  if(act === 'confirm') item.done = true;
+  if(act === 'reopen') item.done = false;
+  if(act === 'del') adjustments = adjustments.filter(a=>String(a.id) !== String(id));
+  saveAdjustments();
+  renderAdjustments();
+});
+
+document.getElementById('addAdjBtn').addEventListener('click', ()=>{
+  const textEl = document.getElementById('newAdjText');
+  const dateEl = document.getElementById('newAdjDate');
+  const text = textEl.value.trim();
+  if(!text) return;
+  adjustments.push({id: Date.now(), text, date: dateEl.value.trim(), done:false});
+  textEl.value = '';
+  dateEl.value = '';
+  saveAdjustments();
+  renderAdjustments();
+});
+
+itineraryListEl.addEventListener('click', (e)=>{
+  const addBtn = e.target.closest('.day-adj-add');
+  if(!addBtn) return;
+  const date = addBtn.dataset.date;
+  const input = addBtn.parentElement.querySelector('.day-adj-input');
+  const text = input.value.trim();
+  if(!text) return;
+  adjustments.push({id: Date.now(), text, date, done:false});
+  input.value = '';
+  saveAdjustments();
+  renderAdjustments();
+});
+
+loadAdjustments();
+</script>
+</body>
+</html>
